@@ -1,0 +1,19 @@
+# ~/.cloudflared/config.yml or /etc/cloudflared/config.yml
+# Replace <UUID>, <user>, and hostname below.
+
+# This is the Tunnel UUID created by `cloudflared tunnel create`
+tunnel: <UUID>
+# Path to credentials file created by `cloudflared tunnel login`
+credentials-file: /home/<user>/.cloudflared/<UUID>.json
+
+# Optional global settings
+# originRequest:
+#   connectTimeout: 10s
+#   noTLSVerify: true # not needed; PS listens on HTTP locally
+
+# Ingress rules
+ingress:
+  - hostname: ps.example.com
+    service: http://127.0.0.1:8000
+  # Catch-all rule
+  - service: http_status:404

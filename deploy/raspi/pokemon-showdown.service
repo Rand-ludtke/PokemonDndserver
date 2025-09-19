@@ -1,0 +1,40 @@
+# /etc/systemd/system/pokemon-showdown.service
+# Template unit file to run Pokémon Showdown on a Raspberry Pi.
+#
+# 1) Copy to /etc/systemd/system/pokemon-showdown.service
+# 2) Adjust User, WorkingDirectory, and ExecStart as needed
+# 3) sudo systemctl daemon-reload
+# 4) sudo systemctl enable --now pokemon-showdown
+
+[Unit]
+Description=Pokemon Showdown Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change this to the user that owns the repo (e.g., pi)
+User=pi
+# Optional: ensure a minimal environment
+Environment=NODE_ENV=production
+# Optional: if Node isn't on PATH under systemd, set it explicitly
+# Environment=PATH=/usr/local/bin:/usr/bin
+
+# Set to your repo path
+WorkingDirectory=/opt/pokemon-showdown
+# Build once (manually) before enabling the service:
+#   cd /opt/pokemon-showdown && npm ci && npm run build
+
+# Start via the provided CLI wrapper
+ExecStart=/usr/bin/env node pokemon-showdown start
+Restart=always
+RestartSec=3
+
+# Hardening (optional but recommended)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
